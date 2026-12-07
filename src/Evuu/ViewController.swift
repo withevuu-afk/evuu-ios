@@ -38,6 +38,7 @@ class ViewController: UIViewController, WKNavigationDelegate, UIDocumentInteract
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        progressView.isHidden = true
         initWebView()
         initToolbarView()
         loadRootUrl()
