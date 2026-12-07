@@ -1,0 +1,36 @@
+name: Build Evuu IPA (unsigned)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install CocoaPods dependencies
+        working-directory: src
+        run: pod install
+
+      - name: Build unsigned app (iphoneos)
+        working-directory: src
+        run: |
+          xcodebuild -workspace Evuu.xcworkspace -scheme Evuu \
+            -sdk iphoneos -configuration Release \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -derivedDataPath build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R "src/build/Build/Products/Release-iphoneos/Evuu.app" Payload/
+          zip -qry Evuu-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Evuu-IPA
+          path: Evuu-unsigned.ipa
