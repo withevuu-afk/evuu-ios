@@ -40,6 +40,7 @@ class ViewController: UIViewController, WKNavigationDelegate, UIDocumentInteract
     override func viewDidLoad() {
         super.viewDidLoad()
         progressView.isHidden = true
+        loadingView.isHidden = true
         if let logo = logoImageView {
             logo.alpha = 0
             logo.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)

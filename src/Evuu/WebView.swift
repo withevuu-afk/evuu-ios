@@ -26,7 +26,10 @@ func createWebView(container: UIView, WKSMH: WKScriptMessageHandler, WKND: WKNav
     setCustomCookie(webView: webView)
 
     webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-    webView.isHidden = true;
+    webView.isHidden = false;
+    webView.isOpaque = false;
+    webView.backgroundColor = UIColor.black;
+    webView.scrollView.backgroundColor = UIColor.black;
     webView.navigationDelegate = WKND
     webView.scrollView.bounces = false
     webView.scrollView.contentInsetAdjustmentBehavior = .never
