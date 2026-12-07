@@ -42,11 +42,15 @@ class ViewController: UIViewController, WKNavigationDelegate, UIDocumentInteract
         progressView.isHidden = true
         if let logo = logoImageView {
             logo.alpha = 0
-            logo.transform = CGAffineTransform(scaleX: 0.75, y: 0.75)
-            UIView.animate(withDuration: 1.1, delay: 0.05, usingSpringWithDamping: 0.55, initialSpringVelocity: 0.4, options: [.curveEaseOut], animations: {
+            logo.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)
+            UIView.animate(withDuration: 0.9, delay: 0.05, usingSpringWithDamping: 0.55, initialSpringVelocity: 0.4, options: [.curveEaseOut], animations: {
                 logo.alpha = 1
-                logo.transform = .identity
-            }, completion: nil)
+                logo.transform = CGAffineTransform(scaleX: 1.7, y: 1.7)
+            }, completion: { _ in
+                UIView.animate(withDuration: 0.85, delay: 0, options: [.repeat, .autoreverse, .curveEaseInOut, .allowUserInteraction], animations: {
+                    logo.transform = CGAffineTransform(scaleX: 1.85, y: 1.85)
+                }, completion: nil)
+            })
         }
         initWebView()
         initToolbarView()
@@ -165,6 +169,7 @@ class ViewController: UIViewController, WKNavigationDelegate, UIDocumentInteract
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
             Evuu.webView.isHidden = false
+            self.logoImageView?.layer.removeAllAnimations()
             self.loadingView.isHidden = true
            
             self.setProgress(0.0, false)
