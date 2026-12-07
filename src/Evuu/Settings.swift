@@ -8,11 +8,11 @@ struct Cookie {
 let gcmMessageIDKey = "00000000000" // update this with actual ID if using Firebase 
 
 // URL for first launch
-let rootUrl = URL(string: "https://stupendous-dolphin-578e9e.netlify.app")!
+let rootUrl = URL(string: "https://evuu.pages.dev")!
 
 // allowed origin is for what we are sticking to pwa domain
 // This should also appear in Info.plist
-let allowedOrigins: [String] = ["stupendous-dolphin-578e9e.netlify.app"]
+let allowedOrigins: [String] = ["evuu.pages.dev"]
 
 // auth origins will open in modal and show toolbar for back into the main origin.
 // These should also appear in Info.plist
