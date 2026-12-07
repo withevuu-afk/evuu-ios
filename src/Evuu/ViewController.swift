@@ -15,6 +15,7 @@ class ViewController: UIViewController, WKNavigationDelegate, UIDocumentInteract
     }
     
     @IBOutlet weak var loadingView: UIView!
+    @IBOutlet weak var logoImageView: UIImageView!
     @IBOutlet weak var progressView: UIProgressView!
     @IBOutlet weak var connectionProblemView: UIImageView!
     @IBOutlet weak var webviewView: UIView!
@@ -39,6 +40,14 @@ class ViewController: UIViewController, WKNavigationDelegate, UIDocumentInteract
     override func viewDidLoad() {
         super.viewDidLoad()
         progressView.isHidden = true
+        if let logo = logoImageView {
+            logo.alpha = 0
+            logo.transform = CGAffineTransform(scaleX: 0.75, y: 0.75)
+            UIView.animate(withDuration: 1.1, delay: 0.05, usingSpringWithDamping: 0.55, initialSpringVelocity: 0.4, options: [.curveEaseOut], animations: {
+                logo.alpha = 1
+                logo.transform = .identity
+            }, completion: nil)
+        }
         initWebView()
         initToolbarView()
         loadRootUrl()

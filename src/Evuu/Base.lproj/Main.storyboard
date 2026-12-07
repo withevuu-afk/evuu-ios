@@ -61,6 +61,7 @@
                     <connections>
                         <outlet property="connectionProblemView" destination="TpV-I7-c6z" id="76F-WR-UnJ"/>
                         <outlet property="loadingView" destination="DIO-mU-n27" id="Wlk-Yd-6b1"/>
+                            <outlet property="logoImageView" destination="4oa-LZ-pgs" id="LgO-an-1m1"/>
                         <outlet property="progressView" destination="xSD-dq-HF9" id="0jL-XR-Xwq"/>
                         <outlet property="webviewView" destination="PHY-vp-dMl" id="qhH-E4-3lf"/>
                     </connections>
